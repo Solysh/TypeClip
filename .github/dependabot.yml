@@ -1,0 +1,21 @@
+# Opens a pull request when a package or GitHub Action has an update.
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directories:
+      - /
+      - /tests/TypeClip.Tests
+    schedule:
+      interval: monthly
+    assignees: ["Solysh"]
+    groups:
+      nuget-packages:
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    assignees: ["Solysh"]
+    groups:
+      github-actions:
+        patterns: ["*"]
